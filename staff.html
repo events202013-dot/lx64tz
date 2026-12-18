@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Backup: Lucky draw staff page</title>
+<html lang="en"><head><meta charset="utf-8"><title>Backup: Lucky spin staff page</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="base.css">
 <style>
@@ -22,9 +22,9 @@ tr.x td:not(:last-child){text-decoration:line-through;opacity:.6}.row{display:fl
 #set td{width:27%}label.c{display:flex;gap:12px;align-items:center;margin-top:14px}label.c input[type=checkbox]{width:26px;height:26px;accent-color:var(--hot);flex:none}label.c input[type=number]{width:96px;flex:none}
 @media(max-width:560px){.card{padding:14px 12px}.seg{width:100%}.seg button{flex:1;padding:6px 4px}th,td{padding-right:6px}#log .w{display:none}}
 </style></head><body>
-<section id="door"><h1>Lucky Draw staff page</h1><form class="card"><label for="code">Staff code</label><input id="code" type="password" autocomplete="current-password" required><button class="go">Open</button><p id="why" role="alert" style="color:#B3002D;font-weight:700"></p></form></section>
+<section id="door"><h1>Lucky Spin staff page</h1><form class="card"><label for="code">Staff code</label><input id="code" type="password" autocomplete="current-password" required><button class="go">Open</button><p id="why" role="alert" style="color:#B3002D;font-weight:700"></p></form></section>
 <main hidden>
- <h1>Lucky Draw staff page</h1>
+ <h1>Lucky Spin staff page</h1>
  <div id="day" class="card"><div><strong id="now"></strong><div id="rule"></div></div><div class="seg" role="group" aria-label="Which day to use"><button data-m="auto">Automatic</button><button data-m="0">Test</button><button data-m="1">Day 1</button><button data-m="2">Day 2</button></div></div>
  <p id="note" role="status"></p>
  <div id="prizes"></div>
@@ -71,7 +71,7 @@ $('#more').onclick = () => { all = true; paint(); };
 { const b = $('#clear'); let t = 0; b.onclick = () => { if (!t) { b.textContent = 'Tap again to delete them'; t = setTimeout(() => { t = 0; b.textContent = 'Delete test spins'; }, 4000); } else { clearTimeout(t); t = 0; b.textContent = 'Delete test spins'; call('clear-tests', {}, 'Test spins deleted.'); } }; }
 $('#csv').onclick = async () => { if (!await call('book')) return; const q = s => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
   const lines = [['Date', 'Time (Singapore)', 'Day', 'Prize', 'Screen', 'Status'], ...[...d.spins].reverse().map(r => [when(r.at, { day: '2-digit', month: 'short', year: 'numeric' }), when(r.at, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }), DAY[r.day], name(r.prize), r.wheel, r.cancelled ? 'Cancelled' : r.prize === 'none' ? 'No prize' : 'Given'])];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([String.fromCharCode(65279) + lines.map(l => l.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'Lucky draw records.csv'; a.click(); };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([String.fromCharCode(65279) + lines.map(l => l.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'Lucky spin records.csv'; a.click(); };
 async function open(c) { try { d = await api('book', c); code = c; keep(sessionStorage, 'ld-staff', c); $('#door').hidden = true; $('main').hidden = false; paint(); } catch (e) { $('#why').textContent = c ? WHY(e) : ''; } }
 $('#door form').onsubmit = e => { e.preventDefault(); open($('#code').value.trim()); };
 setInterval(() => { if (code && !document.hidden) api('book', code).then(x => { d = x; paint(); if (!$('#note').classList.contains('ok')) note('', true); }).catch(e => note(WHY(e))); }, 20000);
