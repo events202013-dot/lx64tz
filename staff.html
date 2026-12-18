@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Backup: Lucky draw staff page</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="base.css">
+<style>
+body{font:500 17px/1.5 var(--body);padding:22px 16px 60px}main,#door{max-width:1080px;margin:auto}
+h1{margin:0;font:400 clamp(34px,6vw,52px)/1.05 var(--display);color:#FFF4F8;text-shadow:2px 0 0 var(--plum),-2px 0 0 var(--plum),0 2px 0 var(--plum),0 -2px 0 var(--plum),3px 3px 0 var(--plum),5px 5px 0 var(--plum)}
+h2{margin:34px 0 12px;font:400 27px/1.15 var(--display);color:var(--plum)}p{margin:0 0 10px;max-width:68ch}
+.card{background:var(--cream);border:4px solid var(--ink);border-radius:10px;box-shadow:0 7px 0 var(--plum);padding:16px 18px}
+button{min-height:46px;padding:6px 18px;border:3px solid var(--ink);border-radius:8px;background:var(--cream);font:700 18px/1.1 var(--cond)}button:focus-visible,input:focus-visible{outline:4px solid var(--hot);outline-offset:2px}
+button.go{background:var(--hot);color:#fff}button:disabled{opacity:.5}
+input[type=number],input[type=password]{width:100%;height:46px;padding:0 12px;background:#fff;border:3px solid var(--ink);border-radius:8px;font-size:17px}
+#door form{max-width:440px;display:grid;gap:12px;margin-top:22px}#note{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:12px 20px;background:#B3002D;color:#fff;border:3px solid var(--ink);border-radius:8px;font-weight:700}#note.ok{background:#14633A}#note:empty{display:none}
+#day{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:20px}#day strong{font:700 24px/1.2 var(--cond)}
+.seg{display:flex;border:3px solid var(--ink);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;padding:6px 14px}.seg button+button{border-left:3px solid var(--ink)}.seg .on{background:var(--hot);color:#fff}
+#prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:20px}
+.p{position:relative;padding:12px 16px 14px;border:4px solid var(--ink);border-radius:8px;box-shadow:0 7px 0 var(--plum)}.p svg{position:absolute;right:8px;top:10px;width:96px;height:78px}
+.p h3{margin:0;padding-right:96px;min-height:48px;font:700 19px/1.2 var(--cond)}.p b{display:block;font:400 54px/1 var(--display);color:var(--plum)}.p dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px}.p dd{margin:0;text-align:right;font-weight:700}
+.bar{height:12px;margin-top:8px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--hot)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font:700 16px/1.2 var(--cond)}th,td{padding:8px 10px 8px 0;border-bottom:2px solid #E7D3E6}td button{min-height:44px;padding:4px 12px;font-size:16px}
+tr.x td:not(:last-child){text-decoration:line-through;opacity:.6}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}.scroll{overflow-x:auto}
+#set td{width:27%}label.c{display:flex;gap:12px;align-items:center;margin-top:14px}label.c input[type=checkbox]{width:26px;height:26px;accent-color:var(--hot);flex:none}label.c input[type=number]{width:96px;flex:none}
+@media(max-width:560px){.card{padding:14px 12px}.seg{width:100%}.seg button{flex:1;padding:6px 4px}th,td{padding-right:6px}#log .w{display:none}}
+</style></head><body>
+<section id="door"><h1>Lucky Draw staff page</h1><form class="card"><label for="code">Staff code</label><input id="code" type="password" autocomplete="current-password" required><button class="go">Open</button><p id="why" role="alert" style="color:#B3002D;font-weight:700"></p></form></section>
+<main hidden>
+ <h1>Lucky Draw staff page</h1>
+ <div id="day" class="card"><div><strong id="now"></strong><div id="rule"></div></div><div class="seg" role="group" aria-label="Which day to use"><button data-m="auto">Automatic</button><button data-m="0">Test</button><button data-m="1">Day 1</button><button data-m="2">Day 2</button></div></div>
+ <p id="note" role="status"></p>
+ <div id="prizes"></div>
+ <h2>Prizes given out</h2>
+ <div class="card"><p id="sum"></p><div class="scroll"><table id="log"><thead><tr><th>Time</th><th>Day</th><th>Prize</th><th class="w">Screen</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="row"><button id="more" hidden>Show all</button><button id="csv">Download for Excel</button><button id="clear">Delete test spins</button></div></div>
+ <h2>Prize numbers</h2>
+ <form id="set" class="card"><p>Day 2 gets everything that is left after day 1.</p><table><thead><tr><th>Prize</th><th>Total for both days</th><th>Most on day 1</th></tr></thead><tbody></tbody></table>
+  <label class="c"><input type="number" id="win" min="1" max="100" required><span>out of every 100 spins win a prize. Under 100 adds “Thank you for playing” slices to the wheel.</span></label>
+  <label class="c"><input type="checkbox" id="show"><span>Show how many prizes are left on the wheel screen</span></label>
+  <div class="row"><button class="go">Save numbers</button></div></form>
+</main>
+<script src="settings.js"></script>
+<script type="module">
+import { IDS, dayByClock } from './rules.js';
+import { api, keep, PRACTICE } from './api.js';
+import { PRIZE } from './words.js';
+import { ICON, LOOK, INK } from './art.js';
+const $ = q => document.querySelector(q), name = k => k === 'none' ? 'No prize' : PRIZE[k].en[0], DAY = ['Test', 'Day 1', 'Day 2'];
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const when = (t, o) => new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', ...o }).format(t);
+let code = '', d = null, all = false, typing = false;
+const WHY = e => e.status === 401 ? 'That staff code is not right.' : e.message === 'nocode' ? 'No staff code has been set on Cloudflare yet. See step 3 in READ ME FIRST.txt.' : e.status === 400 ? 'Not saved. Use whole numbers. Day 1 cannot be more than the total.' : 'Cannot reach the server. Check the internet connection.';
+let hide; const note = (t, ok) => { clearTimeout(hide); $('#note').textContent = t; $('#note').className = ok ? 'ok' : ''; if (ok) hide = setTimeout(() => { $('#note').textContent = ''; }, 5000); };
+async function call(path, body, ok) { try { d = await api(path, code, body); paint(); note(ok || '', true); return true; } catch (e) { note(WHY(e)); return false; } }
+function paint() {
+  const s = d.settings, g = (k, day) => d.given[day][k] || 0;
+  $('#now').textContent = d.day ? `${DAY[d.day]} is running` : 'Test mode'; $('#rule').textContent = window.BACKUP ? 'BACKUP WHEEL: records are kept only on this device. Use one wheel at a time. ' + (s.mode === 'auto' ? 'Day 1 starts 31 Dec, 5 am. Day 2 starts 1 Jan, 5 am. Any other time is a test.' : '') : PRACTICE ? 'Practice only. Nothing is saved online.' : s.mode === 'auto' ? 'Day 1 starts 31 Dec, 5 am. Day 2 starts 1 Jan, 5 am. Any other time is a test.' : d.day ? 'Set by crew. Choose Automatic to follow the date again.' : 'Test spins do not use up real prizes.';
+  document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b.dataset.m === s.mode); b.setAttribute('aria-pressed', b.dataset.m === s.mode); });
+  $('#prizes').innerHTML = IDS.map(k => { const got = g(k, d.day), n = d.left[k], tot = s.stock[k].total, all = tot - g(k, 1) - g(k, 2);
+    return `<section class="p" style="background:${LOOK[k][0]}"><svg viewBox="-84 -120 168 128" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg><h3>${name(k)}</h3><b>${n}</b>left ${d.day ? 'today' : 'in this test'}<div class="bar"><i style="width:${got + n ? 100 * got / (got + n) : 100}%"></i></div><dl><dt>Given on day 1</dt><dd>${g(k, 1)} of ${s.stock[k].day1}</dd><dt>Given on day 2</dt><dd>${g(k, 2)}</dd><dt>Left for both days</dt><dd>${Math.max(0, all)} of ${tot}</dd></dl></section>`; }).join('');
+  const rows = d.spins, show = all ? rows : rows.slice(0, 25), real = rows.filter(r => r.day && !r.cancelled && r.prize !== 'none').length;
+  $('#sum').textContent = rows.length ? `${real} real prizes given out. ${rows.filter(r => !r.day).length} test spins. Times are Singapore time.` : 'Nothing given out yet.';
+  $('#log tbody').innerHTML = show.map(r => `<tr class="${r.cancelled ? 'x' : ''}"><td>${when(r.at, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', second: '2-digit' })}</td><td>${DAY[r.day]}</td><td>${name(r.prize)}</td><td class="w">${esc(r.wheel)}</td><td><button data-id="${esc(r.id)}" data-on="${r.cancelled ? '' : 1}">${r.cancelled ? 'Bring back' : 'Cancel'}</button></td></tr>`).join('');
+  $('#more').hidden = all || rows.length <= 25; $('#more').textContent = `Show all ${rows.length}`; $('#clear').disabled = !rows.some(r => !r.day);
+  if (!typing) { $('#set tbody').innerHTML = IDS.map(k => `<tr><td>${name(k)}</td><td><input type="number" min="0" max="9999" required id="t-${k}" aria-label="${name(k)}, total" value="${s.stock[k].total}"></td><td><input type="number" min="0" max="9999" required id="d-${k}" aria-label="${name(k)}, most on day 1" value="${s.stock[k].day1}"></td></tr>`).join(''); $('#win').value = s.win; $('#show').checked = s.show; }
+}
+$('#set').oninput = () => { typing = true; };
+$('#set').onsubmit = async e => { e.preventDefault(); const stock = {}; for (const k of IDS) stock[k] = { total: +$('#t-' + k).value, day1: +$('#d-' + k).value };
+  typing = false; if (!await call('save', { ...d.settings, stock, win: +$('#win').value, show: $('#show').checked }, 'Saved. Wheels update within a minute.')) typing = true; };
+$('.seg').onclick = e => { const m = e.target.dataset.m; if (m) call('save', { ...d.settings, mode: m }, 'Changed. Wheels update within a minute.'); };
+$('#log').onclick = e => { const b = e.target.closest('button'); if (b) call('cancel', { id: b.dataset.id, on: !!b.dataset.on }, b.dataset.on ? 'Cancelled. The prize is back in stock.' : 'Brought back.'); };
+$('#more').onclick = () => { all = true; paint(); };
+{ const b = $('#clear'); let t = 0; b.onclick = () => { if (!t) { b.textContent = 'Tap again to delete them'; t = setTimeout(() => { t = 0; b.textContent = 'Delete test spins'; }, 4000); } else { clearTimeout(t); t = 0; b.textContent = 'Delete test spins'; call('clear-tests', {}, 'Test spins deleted.'); } }; }
+$('#csv').onclick = async () => { if (!await call('book')) return; const q = s => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  const lines = [['Date', 'Time (Singapore)', 'Day', 'Prize', 'Screen', 'Status'], ...[...d.spins].reverse().map(r => [when(r.at, { day: '2-digit', month: 'short', year: 'numeric' }), when(r.at, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }), DAY[r.day], name(r.prize), r.wheel, r.cancelled ? 'Cancelled' : r.prize === 'none' ? 'No prize' : 'Given'])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([String.fromCharCode(65279) + lines.map(l => l.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'Lucky draw records.csv'; a.click(); };
+async function open(c) { try { d = await api('book', c); code = c; keep(sessionStorage, 'ld-staff', c); $('#door').hidden = true; $('main').hidden = false; paint(); } catch (e) { $('#why').textContent = c ? WHY(e) : ''; } }
+$('#door form').onsubmit = e => { e.preventDefault(); open($('#code').value.trim()); };
+setInterval(() => { if (code && !document.hidden) api('book', code).then(x => { d = x; paint(); if (!$('#note').classList.contains('ok')) note('', true); }).catch(e => note(WHY(e))); }, 20000);
+const old = PRACTICE ? 'x' : keep(sessionStorage, 'ld-staff'); if (old) open(old);
+</script>
+</body></html>

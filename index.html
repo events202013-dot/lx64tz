@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Backup: Celebrate Together lucky draw</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{height:100%;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#tv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:500 30px/1.3 var(--body)}
+#bg{position:absolute;inset:0;width:1920px;height:1080px}.orc{position:absolute;bottom:0;pointer-events:none}
+#title{position:absolute;left:466px;top:84px;width:330px;margin:0;font:400 76px/1.04 var(--display);color:#FFF4F8;white-space:pre;text-shadow:2px 0 0 var(--plum),-2px 0 0 var(--plum),0 2px 0 var(--plum),0 -2px 0 var(--plum),2px 2px 0 var(--plum),3px 3px 0 var(--plum),4px 4px 0 var(--plum),5px 5px 0 var(--plum),6px 6px 0 var(--plum),7px 7px 0 var(--plum)}
+.zh #title{font-weight:900}.ta #title{line-height:1.25}
+#flag{position:absolute;left:466px;top:262px;padding:6px 16px 8px;background:#C8102E;color:#fff;border:4px solid var(--ink);border-radius:8px;font:700 26px/1.1 var(--cond)}
+/* prizes, drawn like the booths on the event map */
+#hall{position:absolute;left:34px;top:350px;width:760px;height:586px;background:var(--cream);border:7px solid var(--ink);border-radius:4px;box-shadow:0 12px 0 var(--plum);padding:14px 16px;background-image:linear-gradient(#F3E6EE 2px,transparent 2px),linear-gradient(90deg,#F3E6EE 2px,transparent 2px);background-size:46px 46px}
+#chance{height:40px;margin:0 0 8px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.15}
+#mats{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 16px}
+.mat{position:relative;grid-column:span 2;height:222px;border:4px solid var(--ink);border-radius:8px;box-shadow:0 7px 0 var(--plum);display:flex;flex-direction:column;align-items:center}
+.mat:nth-child(-n+2){grid-column:span 3}.mat::before{content:"";position:absolute;inset:6px;border:3px dotted #fff;border-radius:5px}
+.mat svg{position:relative;flex:1;width:100%;min-height:0}
+.mat b{position:relative;margin:-14px 8px 0;padding:5px 12px 7px;color:#fff;background:var(--b);font:700 27px/1.1 var(--cond);text-align:center;border:3px solid var(--ink);border-radius:8px}
+.mat i{position:relative;margin:4px 0 9px;font:700 27px/1.1 var(--cond);height:30px}
+.mat em{position:absolute;left:-12px;top:-14px;padding:3px 14px 5px;background:var(--hot);color:#fff;border:3px solid var(--ink);border-radius:7px;font:700 24px/1.1 var(--cond);transform:rotate(-4deg)}
+.mat.out svg{opacity:.3}.mat.out{filter:saturate(.35)}
+#sign{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);white-space:nowrap;padding:2px 22px 5px;background:var(--cream);color:var(--plum);border:6px solid var(--plum);border-radius:10px;font:400 30px/1.2 var(--display)}.zh #sign{font-weight:900}
+/* the wheel */
+#stand,#rim,#pin{position:absolute;pointer-events:none;overflow:visible}
+#stand{left:1110px;top:860px;width:480px;height:120px}#rim{left:910px;top:75px;width:880px;height:880px}
+#wheel{position:absolute;left:955px;top:120px;width:790px;height:790px;will-change:transform;cursor:pointer;border-radius:50%}
+#wheel text{font-family:var(--cond);font-weight:700;text-anchor:middle;stroke:none}
+#hub{position:absolute;left:1247px;top:412px;width:206px;height:206px;border-radius:50%;border:7px solid var(--ink);background:var(--hot);color:#fff;box-shadow:0 9px 0 var(--plum);font:700 58px/1 var(--cond);padding:0}
+#hub::before{content:"";position:absolute;inset:9px;border-radius:50%;border:4px dotted #fff}
+#hub:active{transform:translateY(5px);box-shadow:0 4px 0 var(--plum)}#hub:focus-visible{outline:8px solid var(--sun)}
+.ready #hub{animation:beat 1.6s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.06)}}
+.busy #hub,.empty #hub{background:#8A6A94;animation:none}.empty #wheel{filter:saturate(.25)}
+#pin{left:1290px;top:2px;width:120px;height:136px;transform-origin:60px 60px}
+.bulb{animation:bulb 1.2s steps(1) infinite}.bulb.o{animation-delay:-.6s}.busy .bulb{animation-duration:.3s}.busy .bulb.o{animation-delay:-.15s}@keyframes bulb{50%{fill:#E9A63C}}
+#snd{position:absolute;right:26px;top:24px;width:78px;height:78px;border:5px solid var(--ink);border-radius:10px;background:var(--cream);box-shadow:0 6px 0 var(--plum);padding:8px}
+/* bottom bar, same as the map */
+#hint{position:absolute;left:110px;bottom:20px;width:536px;height:78px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;background:var(--sun);border:5px solid var(--ink);border-radius:10px;box-shadow:0 8px 0 var(--plum);font:700 33px/1.05 var(--cond);text-align:center}
+#hint svg{width:40px;height:50px;flex:none;overflow:visible}
+#lang{position:absolute;left:676px;bottom:20px;width:800px;height:78px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--cream);border:5px solid var(--ink);border-radius:10px;box-shadow:0 8px 0 var(--plum);overflow:hidden}
+#lang button{border:0;background:none;font:700 34px/1 var(--cond)}#lang button+button{border-left:5px solid var(--ink)}#lang button.on{background:var(--hot);color:#fff}#lang [data-l=ta]{font-size:29px}
+#ai{position:absolute;left:1500px;bottom:20px;width:300px;height:78px;margin:0;display:flex;align-items:center;font-size:19px;line-height:1.25}
+/* result, shaped like a wish tag */
+#veil{position:absolute;inset:0;background:#3B1046b8;visibility:hidden}.open #veil{visibility:visible}
+#fall{position:absolute;inset:0;overflow:hidden;pointer-events:none}#fall svg{position:absolute;top:-90px;width:64px;height:64px;overflow:visible;animation:fall linear infinite}@keyframes fall{to{transform:translateY(1250px) rotate(540deg)}}
+#pop{position:absolute;left:260px;top:170px;width:1400px;height:700px;visibility:hidden}.open #pop{visibility:visible;animation:pop .55s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{0%{transform:scale(.15);opacity:0}35%{opacity:1}100%{transform:none}}
+#pop>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#in{position:absolute;inset:44px 48px 44px 130px;display:grid;grid-template-columns:450px 1fr;gap:48px}
+#pic{border:6px solid var(--ink);border-radius:10px;overflow:hidden;position:relative}#pic svg{position:absolute;inset:0;width:100%;height:100%}
+.ray{transform-origin:0 0;animation:ray 14s linear infinite}@keyframes ray{to{transform:rotate(360deg)}}
+#tx{display:flex;flex-direction:column;justify-content:center;gap:20px}#tx p{margin:0}
+#won{font:700 50px/1.1 var(--cond);color:#B3184F}#name{margin:0;font:400 90px/1.04 var(--display);color:var(--plum);text-wrap:balance}.zh #name{font-weight:900}.ta #name{line-height:1.25}
+#say{font-size:37px;line-height:1.3}
+#next{position:relative;overflow:hidden;align-self:start;margin-top:14px;min-height:100px;padding:10px 40px 14px;background:var(--hot);color:#fff;border:6px solid var(--ink);border-radius:14px;box-shadow:0 9px 0 var(--plum);font:700 42px/1.1 var(--cond);touch-action:none}
+#next span{position:relative}#next i{position:absolute;inset:0;background:var(--plum);transform:scaleX(0);transform-origin:0 0}#next.hold i{transform:none;transition:transform 1.2s linear}#next:focus-visible{outline:8px solid var(--sun)}
+/* staff sign-in, first time only */
+#door{position:absolute;inset:0;background:#3B1046b8;display:grid;place-items:center}
+#door form{width:820px;padding:44px 52px 50px;background:var(--cream);border:7px solid var(--ink);border-radius:14px;box-shadow:0 14px 0 var(--plum);display:grid;gap:18px;-webkit-user-select:text;user-select:text}
+#door h2{margin:0;font:400 52px/1.1 var(--display);color:var(--plum)}#door p{margin:0}#door label{display:grid;gap:6px;font:700 28px/1.2 var(--cond)}
+#door input{height:76px;padding:0 20px;background:#fff;border:5px solid var(--ink);border-radius:10px;font:500 34px/1 var(--body)}#door button{height:84px;background:var(--hot);color:#fff;border:5px solid var(--ink);border-radius:10px;box-shadow:0 7px 0 var(--plum);font:700 38px/1 var(--cond)}#err{color:#B3002D;font-weight:700}
+</style></head><body>
+<main id="tv">
+ <img id="bg" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub." src="bg.jpg">
+ <h1 id="title">Lucky
+Draw</h1><div id="flag" hidden></div>
+ <section id="hall"><p id="chance"></p><div id="mats"></div><div id="sign"></div></section>
+ <svg id="stand" viewBox="0 0 480 120" aria-hidden="true"><g stroke="#3B1046" stroke-width="6" stroke-linejoin="round"><path d="M180,0H300L330,70H150Z" fill="#B5713F"/><path d="M60,58H420L452,92H28Z" fill="#E0A565"/><path d="M28,92H452V112H28Z" fill="#B5713F"/></g></svg>
+ <svg id="rim" viewBox="-440 -440 880 880" aria-hidden="true"></svg>
+ <svg id="wheel" viewBox="-395 -395 790 790" aria-hidden="true"></svg>
+ <svg id="pin" viewBox="-60 -118 120 136" aria-hidden="true"></svg>
+ <button id="hub" type="button"></button>
+ <button id="snd" type="button" aria-label="Sound"></button>
+ <img class="orc" alt="" style="left:0;width:84px" src="orl.png"><img class="orc" alt="" style="right:0;width:112px" src="orr.png">
+ <div id="hint" role="status"><svg viewBox="-16 -20 36 46" aria-hidden="true"><g id="hh" fill="#fff" stroke="#3B1046" stroke-width="2.4" stroke-linejoin="round"></g></svg><span></span></div>
+ <div id="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
+ <p id="ai"></p>
+ <div id="veil"><div id="fall" aria-hidden="true"></div></div>
+ <section id="pop" aria-live="assertive">
+  <svg viewBox="0 0 1400 700" aria-hidden="true"><g stroke="#3B1046" stroke-width="7" stroke-linejoin="round"><path d="M96,3H1397V697H96L3,600V100Z" transform="translate(0 15)" fill="#5A1A66" stroke="#5A1A66"/><path d="M96,3H1397V697H96L3,600V100Z" fill="#FFFAF3"/><path d="M96,3H110V697H96L3,600V100Z" fill="#FFB7C0"/><circle cx="60" cy="350" r="25" fill="#C69AC8"/><path d="M60,350C20,322 -12,348 -50,314M60,350C24,360 -8,380 -44,360" fill="none" stroke="#6B2A7A"/></g></svg>
+  <div id="in"><div id="pic"></div><div id="tx"><p id="won"></p><h2 id="name"></h2><p id="say"></p><button id="next" type="button"><i></i><span></span></button></div></div>
+ </section>
+ <div id="door" hidden><form><h2>Set up this wheel</h2><p>For crew only. You do this once on each screen.</p>
+  <label>Staff code<input id="code" type="password" autocomplete="off" required></label><label>Name of this screen<input id="who" maxlength="30" value="Wheel 1" autocomplete="off"></label><p id="err" role="alert" hidden></p><button>Open the wheel</button></form></div>
+</main>
+<script src="settings.js"></script>
+<script type="module">
+import { IDS } from './rules.js';
+import { api, keep, PRACTICE } from './api.js';
+import { PRIZE, WORDS } from './words.js';
+import { ICON, LOOK, PIN, HAND, INK, flower } from './art.js';
+const $ = q => document.querySelector(q), B = document.body, T = () => WORDS[lang], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang = 'en', st = null, hit = null, spinning = false, offline = false, ang = 0, code = keep(localStorage, 'ld-code'), who = keep(localStorage, 'ld-who') || 'Wheel 1', last = Date.now();
+const total = () => st ? IDS.reduce((t, i) => t + st.left[i], 0) : 1;
+const svg = (k, s = 1.5, y = 0, box = '-110 -125 220 140') => `<svg viewBox="${box}" aria-hidden="true"><g transform="translate(0 ${y}) scale(${s})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
+
+/* ---------- drawing ---------- */
+let slices = [];
+function drawWheel() {
+  const g = 'grand', m = 'magnet', t = 'torch', b = 'bag', k = 'mini', n = 'none';
+  slices = st && st.win < 100 ? [g, m, t, m, k, n, m, t, b, k, m, t, n, m, k, m] : [g, m, t, m, k, m, t, b, k, m, t, m, k, m];
+  const N = slices.length, a = Math.PI / N, R = 392, X = R * Math.sin(a), Y = -R * Math.cos(a), fs = { en: 30, zh: 32, ms: 28, ta: 25 }[lang], room = t => 2 * (-t.getAttribute('y') - 6) * Math.tan(a) - 20;
+  $('#wheel').innerHTML = slices.map((k, i) => `<g transform="rotate(${i * 360 / N})"><path d="M0,0L${-X},${Y}A${R},${R} 0 0 1 ${X},${Y}Z" fill="${LOOK[k][0]}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${-X * .9},${Y * .955}A${R * .955},${R * .955} 0 0 1 ${X * .9},${Y * .955}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 11"/>
+   <g opacity="${st && k !== n && !st.left[k] ? .3 : 1}">${PRIZE[k][lang][1].split('\n').map((w, j, all) => `<text y="${all.length < 2 ? -326 : j ? -308 : -338}" fill="${LOOK[k][1]}">${w}</text>`).join('')}<g transform="translate(0 -198) scale(${N > 14 ? .68 : .78})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></g></g>`).join('');
+  document.querySelectorAll('#wheel text').forEach(t => { let z = fs + 1; do t.style.fontSize = --z + 'px'; while (t.getComputedTextLength() > room(t) && z > 14); });
+}
+$('#rim').innerHTML = `<circle r="428" cy="10" fill="#3B1046"/><circle r="425" fill="#5A1A66" stroke="#3B1046" stroke-width="8"/>` + Array.from({ length: 36 }, (_, i) => { const a = (i + .5) * Math.PI / 18; return `<circle class="bulb${i % 2 ? ' o' : ''}" cx="${410 * Math.sin(a)}" cy="${-410 * Math.cos(a)}" r="9" fill="#FFF3B8"/>`; }).join('');
+$('#pin').innerHTML = `<g transform="scale(1.3)" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${PIN}</g>`;
+$('#hh').innerHTML = HAND;
+const fit = (el, w, h, z, min = 15) => { el.style.fontSize = z + 'px'; while (z > min && (el.scrollWidth > w || el.scrollHeight > h)) el.style.fontSize = --z + 'px'; };
+function paint() {
+  const t = T(), none = st && !total(); document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  B.className = [lang, hit && 'open', spinning && 'busy', none && 'empty', !spinning && !none && 'ready'].filter(Boolean).join(' ');
+  $('#title').textContent = t.title; fit($('#title'), 330, 186, lang === 'zh' ? 80 : 76);
+  $('#chance').textContent = t.chance; fit($('#chance'), 720, 44, 24);
+  $('#sign').textContent = st && !st.show ? t.sign2 : t.sign; $('#hub').innerHTML = '<span></span>'; $('#hub span').textContent = t.spin; { let z = 58; do $('#hub').style.fontSize = z + 'px'; while ($('#hub span').offsetWidth > 164 && --z > 20); }
+  $('#hub').disabled = spinning || none; $('#ai').textContent = t.ai;
+  hint(); drawWheel();
+  $('#mats').innerHTML = IDS.map(k => { const n = st ? st.left[k] : 0, out = st && !n;
+    return `<div class="mat${out ? ' out' : ''}" style="background-color:${LOOK[k][0]};--b:${LOOK[k][1]}">${svg(k, k === 'bag' || k === 'torch' ? 1.02 : 1.1)}<b>${PRIZE[k][lang][0]}</b><i>${!st ? '' : out ? t.gone : st.show ? t.left(n) : ''}</i>${k === 'grand' ? `<em>${t.star}</em>` : ''}</div>`; }).join('');
+  document.querySelectorAll('.mat b').forEach((b, i) => { let z = 27; while (b.scrollHeight > (i < 2 ? 46 : 66) && z > 17) b.style.fontSize = --z + 'px'; });
+  document.querySelectorAll('#lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); });
+  const f = $('#flag'); f.hidden = window.BACKUP ? !(st && st.day === 0) : !PRACTICE && !(st && st.day === 0); f.textContent = PRACTICE && !window.BACKUP ? 'PRACTICE: not saved' : 'TEST: prizes not counted';
+  if (hit) fill();
+}
+function hint() { const t = T(), s = $('#hint span'); s.textContent = offline ? t.wait : st && !total() ? t.out : t.hint; fit(s, 440, 66, 33); }
+function fill() {
+  const t = T(), k = hit.prize, win = k !== 'none', big = k === 'grand';
+  $('#pic').style.background = LOOK[k][0];
+  $('#pic').innerHTML = `<svg viewBox="-220 -300 440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="ray">${Array.from({ length: 12 }, (_, i) => `<path d="M0,0L-60,-640H60Z" fill="#fff" opacity="${big ? .6 : .35}" transform="rotate(${i * 30})"/>`).join('')}</g><g transform="translate(0 150) scale(2.9)" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
+  $('#won').textContent = win ? big ? t.big : t.won : ''; $('#won').hidden = !win; $('#name').textContent = PRIZE[k][lang][0]; $('#say').textContent = win ? '' : t.none; $('#say').hidden = win; $('#next span').textContent = t.next;
+  let z = win ? 170 : 90; const n = $('#name'); do n.style.fontSize = z + 'px'; while ((n.scrollWidth > n.clientWidth || $('#tx').scrollHeight > 612) && (z -= 2) > 34);
+}
+function petals(big) {
+  $('#fall').innerHTML = calm ? '' : Array.from({ length: big ? 46 : 16 }, (_, i) => { const c = [['#FF5B8E', '#7B1440'], ['#FFD35C', '#C76A10'], ['#FF9DB8', '#B3184F'], ['#B58AF0', '#5A2EA6'], ['#8FD8F7', '#14639A']][i % 5];
+    return `<svg viewBox="-26 -26 52 52" style="left:${Math.random() * 100}%;animation-duration:${4 + Math.random() * 4}s;animation-delay:${-Math.random() * 7}s;scale:${.5 + Math.random() * .7}"><g stroke="${INK}" stroke-width="2.4" stroke-linejoin="round">${flower(0, 0, 20, ...c)}</g></svg>`; }).join('');
+}
+
+/* ---------- sound ---------- */
+let ac, loud = keep(localStorage, 'ld-sound') !== 'off';
+const tone = (f, at, len, v = .12, type = 'triangle') => { if (!loud || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); };
+const speaker = () => { $('#snd').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3,9H7L13,4V20L7,15H3Z" fill="#FFD35C"/>${loud ? '<path d="M16.500,9a4.500 4.500 0 0 1 0,6M19,6.500a8 8 0 0 1 0,11"/>' : '<path d="M17,9.500l5,5M22,9.500l-5,5" stroke="#E5286B"/>'}</svg>`; $('#snd').setAttribute('aria-pressed', loud); };
+speaker(); $('#snd').onclick = () => { loud = !loud; keep(localStorage, 'ld-sound', loud ? 'on' : 'off'); speaker(); };
+
+/* ---------- spinning: the wheel turns at once, the server picks the prize, then the wheel slows down onto it ---------- */
+const V = 560; // degrees a second
+async function ask(id) { // keeps trying with the same spin number, so a weak signal never uses up two prizes
+  for (;;) try { const r = await api('spin', code, { id, wheel: who }); offline = false; hint(); return r; }
+    catch (e) { if (e.status === 401 || e.status === 400) throw e; offline = true; hint(); await new Promise(r => setTimeout(r, 1500)); }
+}
+async function go() {
+  if (spinning || hit || !st || !total() || !$('#door').hidden) return;
+  try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch {}
+  spinning = true; offline = false; paint();
+  const id = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+  keep(localStorage, 'ld-open', id);
+  let goal = null, stop = false, t0 = performance.now(), prev = t0, v = 0, from, D, dur, tick = 0, kick = 0;
+  const turn = calm ? null : new Promise(done => requestAnimationFrame(function f(now) {
+    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    if (goal === null) { v = Math.min(V, v + V * 2.2 * dt); ang += v * dt; if (stop) return done(); }
+    else { if (from === undefined) { from = ang; D = 1080 + (((goal - ang) % 360) + 360) % 360; dur = 3 * D / v; t0 = now; }
+      const p = Math.min(1, (now - t0) / 1000 / dur); ang = from + D * (1 - (1 - p) ** 3); if (p === 1) { $('#wheel').style.transform = `rotate(${ang}deg)`; $('#pin').style.transform = ''; return setTimeout(done, 550); } }
+    const s = Math.floor((ang + 180 / slices.length) / (360 / slices.length)); if (s !== tick) { tick = s; kick = 1; tone(950, 0, .045, .07, 'square'); }
+    kick *= .86; $('#pin').style.transform = `rotate(${-16 * kick}deg)`; $('#wheel').style.transform = `rotate(${ang}deg)`;
+    requestAnimationFrame(f);
+  }));
+  let r; const least = new Promise(x => setTimeout(x, 900));
+  try { r = await ask(id); } catch (e) { stop = true; await turn; spinning = false; keep(localStorage, 'ld-open', null); if (e.status === 401) return door('The staff code has changed. Please type it again.'); return paint(); }
+  await least;
+  if (!r.prize) { stop = true; await turn; spinning = false; keep(localStorage, 'ld-open', null); st = r.state; return paint(); }
+  const N = slices.length, pick = slices.map((k, i) => k === r.prize ? i : -1).filter(i => i >= 0), i = pick.length ? pick[Math.floor(Math.random() * pick.length)] : 0;
+  goal = -i * 360 / N + (Math.random() - .5) * 360 / N * .7;
+  if (calm) { ang = goal; $('#wheel').style.transform = `rotate(${ang}deg)`; await new Promise(x => setTimeout(x, 700)); } else await turn;
+  spinning = false; st = r.state; show(r.prize);
+}
+function show(prize) {
+  hit = { prize }; const big = prize === 'grand', win = prize !== 'none'; petals(big); if (!win) $('#fall').innerHTML = '';
+  (win ? big ? [523, 659, 784, 1047, 784, 1047, 1319] : [523, 659, 784, 1047] : [523, 440]).forEach((f, i) => tone(f, i * .13, .5));
+  paint(); $('#next').focus({ preventScroll: true });
+}
+$('#hub').onclick = $('#wheel').onclick = go;
+
+/* Next player: press and hold, so a visitor's extra tap does not use up another prize */
+{ const n = $('#next'); let t = 0;
+  const down = () => { if (t || !hit) return; n.classList.add('hold'); t = setTimeout(() => { up(); hit = null; keep(localStorage, 'ld-open', null); $('#fall').innerHTML = ''; paint(); load(); $('#hub').focus({ preventScroll: true }); }, 1200); };
+  const up = () => { clearTimeout(t); t = 0; n.classList.remove('hold'); };
+  n.onpointerdown = down; for (const e of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) n.addEventListener(e, up);
+  n.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down(); } }; n.onkeyup = up; }
+
+/* ---------- sign-in, refresh, screen size ---------- */
+function door(msg) { $('#door').hidden = false; $('#err').hidden = !msg; $('#err').textContent = msg || ''; $('#who').value = who; paint(); $('#code').focus(); }
+const WHY = e => e.status === 401 ? 'That staff code is not right.' : e.status === 503 && e.message === 'nocode' ? 'No staff code has been set on Cloudflare yet. See step 3 in READ ME FIRST.txt.' : 'Cannot reach the server. Check the internet connection.';
+$('#door form').onsubmit = async e => { e.preventDefault(); const c = $('#code').value.trim();
+  try { st = await api('state', c); code = c; who = $('#who').value.trim() || 'Wheel 1'; keep(localStorage, 'ld-code', c); keep(localStorage, 'ld-who', who); $('#code').value = ''; $('#door').hidden = true; paint(); $('#hub').focus(); resume(); }
+  catch (x) { $('#err').hidden = false; $('#err').textContent = WHY(x); } };
+async function load() { if (spinning || hit) return; try { const s = await api('state', code); if (spinning || hit) return; const same = JSON.stringify(s) === JSON.stringify(st) && !offline; st = s; offline = false; if (!same) paint(); }
+  catch (e) { if (e.status === 401) door(WHY(e)); else if (!spinning) { offline = true; hint(); } } }
+/* If the page was closed before the prize was collected, show that prize again */
+async function resume() { const id = keep(localStorage, 'ld-open'); if (!id) return; try { const r = await api('find', code, { id }); if (r.hit && !r.hit.cancelled && Date.now() - r.hit.at < 6e5) show(r.hit.prize); else keep(localStorage, 'ld-open', null); } catch {} }
+setInterval(() => { if (!document.hidden && $('#door').hidden) load(); }, 60000);
+setInterval(() => { if (offline && !spinning && $('#door').hidden) load(); }, 5000);
+setInterval(() => { if (lang !== 'en' && !hit && !spinning && Date.now() - last > 60000) { lang = 'en'; paint(); } }, 2000);
+for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { last = Date.now(); });
+for (const e of ['contextmenu', 'dragstart']) addEventListener(e, e => e.preventDefault());
+$('#lang').onclick = e => { const b = e.target.closest('button'); if (b && !spinning) { lang = b.dataset.l; paint(); fonts(); } };
+const size = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('#tv').style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
+const fonts = () => document.fonts && document.fonts.ready.then(() => { if (!spinning) paint(); });
+addEventListener('resize', size); size(); paint(); fonts();
+setTimeout(() => document.fonts && document.fonts.forEach(f => f.load().catch(() => {})), 2500); // get every language's letters ready
+if (PRACTICE || code) load().then(resume); else door();
+</script>
+</body></html>

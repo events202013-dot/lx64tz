@@ -1,0 +1,15 @@
+:root{color-scheme:light;--ink:#3B1046;--plum:#5A1A66;--hot:#E5286B;--cream:#FFFAF3;--sun:#FFD35C;
+ --display:MapDisplay,MapSerifSC,"Noto Serif SC",serif;--cond:MapCond,MapCondSC,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--body:MapBody,MapBodySC,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+body{margin:0;color:var(--ink);background:#E9CFE4 linear-gradient(100deg,#A9E2FA,#E6C6E6 45%,#F4B4DE 75%,#F3C8B8) fixed}
+@font-face{font-family:MapDisplay;font-display:swap;src:url(display.woff2) format('woff2');unicode-range:U+0-FF,U+2013-2014,U+2019,U+2022}
+@font-face{font-family:MapCond;font-weight:700;font-display:swap;src:url(cond.woff2) format('woff2');unicode-range:U+0-FF,U+2013-2014,U+2019,U+2022,U+2026}
+@font-face{font-family:MapBody;font-weight:500;font-display:swap;src:url(body.woff2) format('woff2');unicode-range:U+0-FF,U+2013-2014,U+2019,U+2022,U+2026}
+@font-face{font-family:MapDisplay;font-display:swap;src:url(ta-display.woff2) format('woff2');unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
+@font-face{font-family:MapCond;font-weight:700;font-display:swap;src:url(ta-cond.woff2) format('woff2');unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
+@font-face{font-family:MapBody;font-weight:500;font-display:swap;src:url(ta-body.woff2) format('woff2');unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
+@font-face{font-family:MapSerifSC;font-weight:900;font-display:swap;src:url(zh-display.woff2) format('woff2')}
+@font-face{font-family:MapCondSC;font-weight:700;font-display:swap;src:url(zh-cond.woff2) format('woff2')}
+@font-face{font-family:MapBodySC;font-weight:500;font-display:swap;src:url(zh-body.woff2) format('woff2')}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
