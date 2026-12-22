@@ -116,7 +116,7 @@ function paint() {
   $('#hub').disabled = spinning || none; $('#ai').textContent = t.ai;
   hint(); drawWheel();
   $('#mats').innerHTML = IDS.map(k => { const n = st ? st.left[k] : 0, out = st && !n;
-    return `<div class="mat${out ? ' out' : ''}" style="background-color:${LOOK[k][0]};--b:${LOOK[k][1]}">${svg(k, k === 'bag' || k === 'torch' ? 1.02 : 1.1)}<b>${PRIZE[k][lang][0]}</b><i>${!st ? '' : out ? t.gone : st.show ? t.left(n) : ''}</i>${k === 'grand' ? `<em>${t.star}</em>` : ''}</div>`; }).join('');
+    return `<div class="mat${out ? ' out' : ''}" style="background-color:${LOOK[k][0]};--b:${LOOK[k][1]}">${svg(k, k === 'bag' || k === 'torch' ? 1.02 : 1.1)}<b>${PRIZE[k][lang][0]}</b><i>${!st ? '' : out ? t.gone : st.show ? (k === 'eraser' ? t.sets : t.left)(n) : ''}</i>${k === 'grand' ? `<em>${t.star}</em>` : ''}</div>`; }).join('');
   document.querySelectorAll('.mat b').forEach((b, i) => { let z = 23; while (b.scrollHeight > (i < 2 ? 34 : 56) && z > 14) b.style.fontSize = --z + 'px'; });
   document.querySelectorAll('#lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); });
   const f = $('#flag'); f.hidden = window.BACKUP ? !(st && st.day === 0) : !PRACTICE && !(st && st.day === 0); f.textContent = PRACTICE && !window.BACKUP ? 'PRACTICE: not saved' : 'TEST: prizes not counted';
