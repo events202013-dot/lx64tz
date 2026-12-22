@@ -8,7 +8,7 @@ export const PRIZES = [
   { id: 'bag',    total: 6,   day1: 4 },
   { id: 'torch',  total: 70,  day1: 47 },
   { id: 'magnet', total: 190, day1: 127 },   // Kindness bee magnet
-  { id: 'eraser', total: 956, day1: 637 },   // Country erasers, 2 in each prize
+  { id: 'eraser', total: 478, day1: 319 },   // Country erasers: 478 sets of 2 (956 erasers)
   { id: 'pencil', total: 164, day1: 109 },
   { id: 'notebook', total: 1880, day1: 1253 }
 ];
