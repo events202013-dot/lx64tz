@@ -5,6 +5,9 @@ export const PRIZE = {
   bag:    { en: ['Sling Bag', 'Sling Bag'], zh: ['斜挎包', '斜挎包'], ms: ['Beg Sandang', 'Beg Sandang'], ta: ['தோள் பை', 'தோள் பை'] },
   torch:  { en: ['Hand-powered Torchlight', 'Torchlight'], zh: ['手动发电手电筒', '手电筒'], ms: ['Lampu Suluh Kuasa Tangan', 'Lampu Suluh'], ta: ['கையால் இயங்கும் கைவிளக்கு', 'கைவிளக்கு'] },
   magnet: { en: ['Magnet', 'Magnet'], zh: ['磁铁', '磁铁'], ms: ['Magnet', 'Magnet'], ta: ['காந்தம்', 'காந்தம்'] },
+  eraser: { en: ['2 Country Erasers', 'Erasers'], zh: ['国家橡皮擦 2个', '橡皮擦'], ms: ['2 Pemadam Negara', 'Pemadam'], ta: ['2 நாட்டு அழிப்பான்கள்', 'அழிப்பான்'] },
+  pencil: { en: ['Pencil', 'Pencil'], zh: ['铅笔', '铅笔'], ms: ['Pensel', 'Pensel'], ta: ['பென்சில்', 'பென்சில்'] },
+  notebook: { en: ['Notebook', 'Notebook'], zh: ['笔记本', '笔记本'], ms: ['Buku Nota', 'Buku Nota'], ta: ['குறிப்பேடு', 'குறிப்பேடு'] },
   none:   { en: ['Thank you for playing!', 'Thank you!'], zh: ['谢谢参与！', '谢谢参与'], ms: ['Terima kasih kerana bermain!', 'Terima kasih'], ta: ['விளையாடியதற்கு நன்றி!', 'நன்றி!'] }
 };
 export const WORDS = {

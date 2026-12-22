@@ -12,12 +12,12 @@ html,body{height:100%;overflow:hidden;-webkit-user-select:none;user-select:none;
 /* prizes, drawn like the booths on the event map */
 #hall{position:absolute;left:34px;top:350px;width:760px;height:586px;background:var(--cream);border:7px solid var(--ink);border-radius:4px;box-shadow:0 12px 0 var(--plum);padding:14px 16px;background-image:linear-gradient(#F3E6EE 2px,transparent 2px),linear-gradient(90deg,#F3E6EE 2px,transparent 2px);background-size:46px 46px}
 #chance{height:40px;margin:0 0 8px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.15}
-#mats{display:grid;grid-template-columns:repeat(6,1fr);gap:20px 16px}
-.mat{position:relative;grid-column:span 2;height:222px;border:4px solid var(--ink);border-radius:8px;box-shadow:0 7px 0 var(--plum);display:flex;flex-direction:column;align-items:center}
+#mats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 14px}
+.mat{position:relative;grid-column:span 2;height:150px;border:4px solid var(--ink);border-radius:8px;box-shadow:0 7px 0 var(--plum);display:flex;flex-direction:column;align-items:center}
 .mat:nth-child(-n+2){grid-column:span 3}.mat::before{content:"";position:absolute;inset:6px;border:3px dotted #fff;border-radius:5px}
 .mat svg{position:relative;flex:1;width:100%;min-height:0}
-.mat b{position:relative;margin:-14px 8px 0;padding:5px 12px 7px;color:#fff;background:var(--b);font:700 27px/1.1 var(--cond);text-align:center;border:3px solid var(--ink);border-radius:8px}
-.mat i{position:relative;margin:4px 0 9px;font:700 27px/1.1 var(--cond);height:30px}
+.mat b{position:relative;margin:-10px 8px 0;padding:3px 10px 5px;color:#fff;background:var(--b);font:700 23px/1.1 var(--cond);text-align:center;border:3px solid var(--ink);border-radius:8px}
+.mat i{position:relative;margin:2px 0 6px;font:700 23px/1.1 var(--cond);height:26px}
 .mat em{position:absolute;left:-12px;top:-14px;padding:3px 14px 5px;background:var(--hot);color:#fff;border:3px solid var(--ink);border-radius:7px;font:700 24px/1.1 var(--cond);transform:rotate(-4deg)}
 .mat.out svg{opacity:.3}.mat.out{filter:saturate(.35)}
 #sign{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);white-space:nowrap;padding:2px 22px 5px;background:var(--cream);color:var(--plum);border:6px solid var(--plum);border-radius:10px;font:400 30px/1.2 var(--display)}.zh #sign{font-weight:900}
@@ -96,11 +96,11 @@ const svg = (k, s = 1.5, y = 0, box = '-110 -125 220 140') => `<svg viewBox="${b
 /* ---------- drawing ---------- */
 let slices = [];
 function drawWheel() {
-  const g = 'grand', m = 'magnet', t = 'torch', b = 'bag', k = 'mini', n = 'none';
-  slices = st && st.win < 100 ? [g, m, t, m, k, n, m, t, b, k, m, t, n, m, k, m] : [g, m, t, m, k, m, t, b, k, m, t, m, k, m];
+  const g = 'grand', m = 'magnet', t = 'torch', b = 'bag', k = 'mini', n = 'none', e = 'eraser', p = 'pencil', o = 'notebook';
+  slices = st && st.win < 100 ? [g, o, m, e, k, n, o, t, p, b, o, e, n, m, t, o, k, e] : [g, o, m, e, k, o, t, p, b, o, e, m, t, o, k, e];
   const N = slices.length, a = Math.PI / N, R = 392, X = R * Math.sin(a), Y = -R * Math.cos(a), fs = { en: 30, zh: 32, ms: 28, ta: 25 }[lang], room = t => 2 * (-t.getAttribute('y') - 6) * Math.tan(a) - 20;
   $('#wheel').innerHTML = slices.map((k, i) => `<g transform="rotate(${i * 360 / N})"><path d="M0,0L${-X},${Y}A${R},${R} 0 0 1 ${X},${Y}Z" fill="${LOOK[k][0]}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${-X * .9},${Y * .955}A${R * .955},${R * .955} 0 0 1 ${X * .9},${Y * .955}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 11"/>
-   <g opacity="${st && k !== n && !st.left[k] ? .3 : 1}">${PRIZE[k][lang][1].split('\n').map((w, j, all) => `<text y="${all.length < 2 ? -326 : j ? -308 : -338}" fill="${LOOK[k][1]}">${w}</text>`).join('')}<g transform="translate(0 -198) scale(${N > 14 ? .68 : .78})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></g></g>`).join('');
+   <g opacity="${st && k !== n && !st.left[k] ? .3 : 1}">${PRIZE[k][lang][1].split('\n').map((w, j, all) => `<text y="${all.length < 2 ? -326 : j ? -308 : -338}" fill="${LOOK[k][1]}">${w}</text>`).join('')}<g transform="translate(0 -198) scale(${N > 16 ? .56 : .62})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></g></g>`).join('');
   document.querySelectorAll('#wheel text').forEach(t => { let z = fs + 1; do t.style.fontSize = --z + 'px'; while (t.getComputedTextLength() > room(t) && z > 14); });
 }
 $('#rim').innerHTML = `<circle r="428" cy="10" fill="#3B1046"/><circle r="425" fill="#5A1A66" stroke="#3B1046" stroke-width="8"/>` + Array.from({ length: 36 }, (_, i) => { const a = (i + .5) * Math.PI / 18; return `<circle class="bulb${i % 2 ? ' o' : ''}" cx="${410 * Math.sin(a)}" cy="${-410 * Math.cos(a)}" r="9" fill="#FFF3B8"/>`; }).join('');
@@ -117,7 +117,7 @@ function paint() {
   hint(); drawWheel();
   $('#mats').innerHTML = IDS.map(k => { const n = st ? st.left[k] : 0, out = st && !n;
     return `<div class="mat${out ? ' out' : ''}" style="background-color:${LOOK[k][0]};--b:${LOOK[k][1]}">${svg(k, k === 'bag' || k === 'torch' ? 1.02 : 1.1)}<b>${PRIZE[k][lang][0]}</b><i>${!st ? '' : out ? t.gone : st.show ? t.left(n) : ''}</i>${k === 'grand' ? `<em>${t.star}</em>` : ''}</div>`; }).join('');
-  document.querySelectorAll('.mat b').forEach((b, i) => { let z = 27; while (b.scrollHeight > (i < 2 ? 46 : 66) && z > 17) b.style.fontSize = --z + 'px'; });
+  document.querySelectorAll('.mat b').forEach((b, i) => { let z = 23; while (b.scrollHeight > (i < 2 ? 34 : 56) && z > 14) b.style.fontSize = --z + 'px'; });
   document.querySelectorAll('#lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); });
   const f = $('#flag'); f.hidden = window.BACKUP ? !(st && st.day === 0) : !PRACTICE && !(st && st.day === 0); f.textContent = PRACTICE && !window.BACKUP ? 'PRACTICE: not saved' : 'TEST: prizes not counted';
   if (hit) fill();
