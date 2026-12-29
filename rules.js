@@ -7,11 +7,14 @@ export const PRIZES = [
   { id: 'mini',   total: 70,  day1: 47 },    // Mini First Aid Kit
   { id: 'bag',    total: 6,   day1: 4 },
   { id: 'torch',  total: 70,  day1: 47 },
-  { id: 'magnet', total: 190, day1: 127 },   // Kindness bee magnet
   { id: 'eraser', total: 478, day1: 319 },   // Country erasers: 478 sets of 2 (956 erasers)
   { id: 'pencil', total: 164, day1: 109 },
-  { id: 'notebook', total: 1880, day1: 1253 }
+  { id: 'notebook', total: 1880, day1: 1253 }   // Mini Notepad
 ];
+/* How strongly each prize is weighted. Mini Notepads count 4 tickets for every 10 of the others,
+   so every other prize comes up more often. */
+export const WEIGHT = { notebook: 4 };
+const w = id => WEIGHT[id] ?? 10;
 export const IDS = PRIZES.map(p => p.id);
 
 /* Singapore time. A day starts at 5 am, so spins after midnight on New Year's Eve still count as day 1. */
@@ -40,14 +43,14 @@ export function rnd(n) {
   return a[0] % n;
 }
 
-/* Like drawing a ticket from a box holding one ticket for every prize left today,
-   so the prize with the most left is always the most likely. */
+/* Like drawing a ticket from a box holding 10 tickets for every prize left today (4 for a Mini Notepad),
+   so the prize with the most left is still the most likely, but Mini Notepads less so. */
 export function draw(left, win = 100, r = rnd) {
-  const n = IDS.reduce((t, id) => t + left[id], 0);
+  const n = IDS.reduce((t, id) => t + left[id] * w(id), 0);
   if (!n) return null;                       // nothing left today
   if (win < 100 && r(100) >= win) return 'none';
   let k = r(n);
-  for (const id of IDS) { if (k < left[id]) return id; k -= left[id]; }
+  for (const id of IDS) { if (k < left[id] * w(id)) return id; k -= left[id] * w(id); }
 }
 
 /* Checks numbers typed on the staff page. Returns clean settings, or null. */
