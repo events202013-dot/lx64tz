@@ -137,7 +137,7 @@ function petals(big) {
 
 /* ---------- sound ---------- */
 let ac, loud = keep(localStorage, 'ld-sound') !== 'off';
-const tone = (f, at, len, v = .12, type = 'triangle') => { if (!loud || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); };
+const tone = (f, at, len, v = .12, type = 'triangle') => { if (!loud || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v * 1.5, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); };
 const speaker = () => { $('#snd').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3,9H7L13,4V20L7,15H3Z" fill="#FFD35C"/>${loud ? '<path d="M16.500,9a4.500 4.500 0 0 1 0,6M19,6.500a8 8 0 0 1 0,11"/>' : '<path d="M17,9.500l5,5M22,9.500l-5,5" stroke="#E5286B"/>'}</svg>`; $('#snd').setAttribute('aria-pressed', loud); };
 speaker(); $('#snd').onclick = () => { loud = !loud; keep(localStorage, 'ld-sound', loud ? 'on' : 'off'); speaker(); };
 
