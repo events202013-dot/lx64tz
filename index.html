@@ -51,7 +51,7 @@ html,body{height:100%;overflow:hidden;-webkit-user-select:none;user-select:none;
 #tx{display:flex;flex-direction:column;justify-content:center;gap:20px}#tx p{margin:0}
 #won{font:700 50px/1.1 var(--cond);color:#B3184F}#name{margin:0;font:400 90px/1.04 var(--display);color:var(--plum);text-wrap:balance}.zh #name{font-weight:900}.ta #name{line-height:1.25}
 #say{font-size:37px;line-height:1.3}
-#next{position:relative;overflow:hidden;align-self:start;margin-top:14px;min-height:100px;padding:10px 40px 14px;background:var(--hot);color:#fff;border:6px solid var(--ink);border-radius:14px;box-shadow:0 9px 0 var(--plum);font:700 42px/1.1 var(--cond);touch-action:none}
+#next{position:absolute;left:-360px;top:-184px;z-index:5;overflow:hidden;min-height:100px;padding:10px 40px 14px;background:var(--hot);color:#fff;border:6px solid var(--ink);border-radius:14px;box-shadow:0 9px 0 var(--plum);font:700 42px/1.1 var(--cond);touch-action:none}
 #next span{position:relative}#next i{position:absolute;inset:0;background:var(--plum);transform:scaleX(0);transform-origin:0 0}#next.hold i{transform:none;transition:transform .5s linear}#next:focus-visible{outline:8px solid var(--sun)}
 /* staff sign-in, first time only */
 #door{position:absolute;inset:0;background:#3B1046b8;display:grid;place-items:center}
@@ -148,6 +148,7 @@ async function ask(id) { // keeps trying with the same spin number, so a weak si
     catch (e) { if (e.status === 401 || e.status === 400) throw e; offline = true; hint(); await new Promise(r => setTimeout(r, 1500)); }
 }
 async function go() {
+  if (Date.now() < (window.nextAt || 0)) return;
   if (spinning || hit || !st || !total() || !$('#door').hidden) return;
   try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch {}
   spinning = true; offline = false; paint();
@@ -181,7 +182,7 @@ $('#hub').onclick = $('#wheel').onclick = go;
 
 /* Next player: press and hold, so a visitor's extra tap does not use up another prize */
 { const n = $('#next'); let t = 0;
-  const down = () => { if (t || !hit) return; n.classList.add('hold'); t = setTimeout(() => { up(); hit = null; keep(localStorage, 'ld-open', null); $('#fall').innerHTML = ''; paint(); load(); $('#hub').focus({ preventScroll: true }); }, 500); };
+  const down = () => { if (t || !hit) return; n.classList.add('hold'); t = setTimeout(() => { up(); window.nextAt = Date.now() + 1500; hit = null; keep(localStorage, 'ld-open', null); $('#fall').innerHTML = ''; paint(); load(); $('#hub').focus({ preventScroll: true }); }, 500); };
   const up = () => { clearTimeout(t); t = 0; n.classList.remove('hold'); };
   n.onpointerdown = down; for (const e of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) n.addEventListener(e, up);
   n.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down(); } }; n.onkeyup = up; }
