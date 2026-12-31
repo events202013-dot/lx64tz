@@ -18,7 +18,7 @@ export const WEIGHT = { notebook: 6 };
    10 of the others. But if today's other prizes are being used up more than MARGIN (15 percentage points) faster
    than today's Mini Notepads, the Mini Notepad tickets go up step by step (up to 40), so some of the other prizes
    are kept for later players. Once the pace is back within MARGIN, the other prizes are favoured again. */
-export const LOW = 3, MARGIN = 0.15, MOST = 40;   // 3 since 31 Dec 3.25 pm (was 2), to keep more erasers for the evening
+export const LOW = 6, MARGIN = 0.15, MOST = 40;   // per SET of 2 Mini Notepads since 31 Dec 9 pm (v1.9.11); was 3 per single notepad (same chance per spin)
 export function noteWeight(left, start) {
   const others = IDS.filter(id => id !== 'notebook');
   const O0 = others.reduce((t, id) => t + start[id], 0), O = others.reduce((t, id) => t + left[id], 0);
