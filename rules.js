@@ -11,9 +11,9 @@ export const PRIZES = [
   { id: 'pencil', total: 164, day1: 109 },
   { id: 'notebook', total: 1880, day1: 1253 }   // Mini Notepad
 ];
-/* How strongly each prize is weighted. Mini Notepads count 4 tickets for every 10 of the others,
+/* How strongly each prize is weighted. Mini Notepads count 6 tickets for every 10 of the others,
    so every other prize comes up more often. */
-export const WEIGHT = { notebook: 4 };
+export const WEIGHT = { notebook: 6 };
 const w = id => WEIGHT[id] ?? 10;
 export const IDS = PRIZES.map(p => p.id);
 
@@ -43,7 +43,7 @@ export function rnd(n) {
   return a[0] % n;
 }
 
-/* Like drawing a ticket from a box holding 10 tickets for every prize left today (4 for a Mini Notepad),
+/* Like drawing a ticket from a box holding 10 tickets for every prize left today (6 for a Mini Notepad),
    so the prize with the most left is still the most likely, but Mini Notepads less so. */
 export function draw(left, win = 100, r = rnd) {
   const n = IDS.reduce((t, id) => t + left[id] * w(id), 0);
