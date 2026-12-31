@@ -28,13 +28,17 @@ export function noteWeight(left, start) {
   return ahead <= MARGIN ? LOW : Math.min(MOST, LOW + (ahead - MARGIN) * 100);
 }
 
+/* CLEARING (31 Dec 2026, v1.9.9). From PACE[day].clear (8.30 pm) to PACE[day].to (10 pm) the other prizes are meant to run out:
+   their tickets grow step by step up to 4 times, and the Mini Notepad tickets shrink towards 0.1 each.
+   After 10 pm whatever is left of them keeps 40 tickets each against 0.1 for a Mini Notepad.
+   The pace below now runs to 10 pm, so most of the other prizes are kept for 8.30 to 10 pm. */
 /* PACED BY THE CLOCK (31 Dec 2026, v1.9.6). On a day listed in PACE, each prize other than the Mini Notepad is
-   spread out so it lasts from PACE[day].from until PACE[day].to (9.50 pm on 31 Dec). A prize that is on pace or
+   spread out so it lasts from PACE[day].from until PACE[day].to (10 pm on 31 Dec since v1.9.9; was 9.50 pm). A prize that is on pace or
    behind it keeps a high chance (10 tickets, up to 20 if it is well behind, e.g. when few people are spinning);
    the pace expects the crowd to grow to about 3 times by the evening; a prize more than AHEAD (5 percentage points) ahead of the clock gets fewer tickets until the clock catches up.
    Mini Notepads always count LOW (2) tickets. After PACE[day].to there is no pacing: whatever is left can be won.
    Days not listed (and test spins) use the PACED CHANCES above. */
-export const PACE = { 1: { from: Date.parse('2026-12-31T12:00:00+08:00'), to: Date.parse('2026-12-31T21:50:00+08:00') } }, AHEAD = 0.05;
+export const PACE = { 1: { from: Date.parse('2026-12-31T12:00:00+08:00'), clear: Date.parse('2026-12-31T20:30:00+08:00'), to: Date.parse('2026-12-31T22:00:00+08:00') } }, AHEAD = 0.05;
 export function weights(left, start, now, day) {
   const wt = {}, pace = PACE[day];
   if (!start || !pace || !now) {
@@ -42,11 +46,12 @@ export function weights(left, start, now, day) {
     return wt;
   }
   const x = Math.min(1, Math.max(0, (now - pace.from) / (pace.to - pace.from))), p = (x + x * x) / 2;   // expects about 3 times more people by the evening than at noon
+  const y = pace.clear ? Math.min(1, Math.max(0, (now - pace.clear) / (pace.to - pace.clear))) : 0;    // 0 before the clearing time, 1 at the end
   for (const id of IDS) {
-    if (id === 'notebook') { wt[id] = LOW; continue; }
-    if (p >= 1 || !start[id]) { wt[id] = 10; continue; }
+    if (id === 'notebook') { wt[id] = y ? Math.max(0.1, LOW * (1 - y)) : LOW; continue; }
+    if (p >= 1 || !start[id]) { wt[id] = y ? 40 : 10; continue; }
     const room = p + AHEAD - (1 - left[id] / start[id]);     // above 0: on pace or behind; below 0: too far ahead
-    wt[id] = room >= 0 ? 10 * Math.min(2, 1 + room * 5) : 10 * Math.max(0.02, 1 + room * 20);
+    wt[id] = room >= 0 ? 10 * Math.min(2, 1 + room * 5) * (1 + 3 * y) : 10 * Math.max(0.02, 1 + room * 20);
   }
   return wt;
 }
