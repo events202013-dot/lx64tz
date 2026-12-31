@@ -28,9 +28,13 @@ html,body{height:100%;overflow:hidden;-webkit-user-select:none;user-select:none;
 #wheel text{font-family:var(--cond);font-weight:700;text-anchor:middle;stroke:none}
 #hub{position:absolute;left:1247px;top:412px;width:206px;height:206px;border-radius:50%;border:7px solid var(--ink);background:var(--hot);color:#fff;box-shadow:0 9px 0 var(--plum);font:700 58px/1 var(--cond);padding:0}
 #hub::before{content:"";position:absolute;inset:9px;border-radius:50%;border:4px dotted #fff}
-#hub:active{transform:translateY(5px);box-shadow:0 4px 0 var(--plum)}#hub:focus-visible{outline:8px solid var(--sun)}
+#hub:active{transform:translateY(5px);box-shadow:0 4px 0 var(--plum)}
+/* v1.9.7: the disc is painted, not rounded by the browser, so iPad Safari cannot square its sides */
+#hub{-webkit-appearance:none;appearance:none;border:0;box-shadow:none;background:radial-gradient(circle closest-side,var(--hot) calc(100% - 8px),var(--ink) calc(100% - 7px),var(--ink) calc(100% - 1px),transparent 100%);filter:drop-shadow(0 9px 0 var(--plum));-webkit-tap-highlight-color:transparent}
+#hub::before{inset:16px}
+#hub:active{box-shadow:none;filter:drop-shadow(0 4px 0 var(--plum))}#hub:focus-visible{outline:8px solid var(--sun)}
 .ready #hub{animation:beat 1.6s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.06)}}
-.busy #hub,.empty #hub{background:#8A6A94;animation:none}.empty #wheel{filter:saturate(.25)}
+.busy #hub,.empty #hub{background:radial-gradient(circle closest-side,#8A6A94 calc(100% - 8px),var(--ink) calc(100% - 7px),var(--ink) calc(100% - 1px),transparent 100%);animation:none}.empty #wheel{filter:saturate(.25)}
 #pin{left:1290px;top:2px;width:120px;height:136px;transform-origin:60px 60px}
 .bulb{animation:bulb 1.2s steps(1) infinite}.bulb.o{animation-delay:-.6s}.busy .bulb{animation-duration:.3s}.busy .bulb.o{animation-delay:-.15s}@keyframes bulb{50%{fill:#E9A63C}}
 #snd{position:absolute;right:26px;top:24px;width:78px;height:78px;border:5px solid var(--ink);border-radius:10px;background:var(--cream);box-shadow:0 6px 0 var(--plum);padding:8px}
