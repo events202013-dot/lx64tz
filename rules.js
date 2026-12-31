@@ -39,7 +39,34 @@ export function noteWeight(left, start) {
    Mini Notepads always count LOW (2) tickets. After PACE[day].to there is no pacing: whatever is left can be won.
    Days not listed (and test spins) use the PACED CHANCES above. */
 export const PACE = { 1: { from: Date.parse('2026-12-31T12:00:00+08:00'), clear: Date.parse('2026-12-31T20:30:00+08:00'), to: Date.parse('2026-12-31T22:00:00+08:00') } }, AHEAD = 0.05, PRE = 0.65;   // PRE: share of each prize meant for before 8.30 pm (the rest, 35%, for 8.30 to 10 pm)
-export function weights(left, start, now, day) {
+/* TIMETABLE (31 Dec 2026, v1.9.12), day 1 only, counted from PLAN_FROM (when this was set up):
+   Large First Aid Kit: 1 to be won from 9 pm, a 2nd from 9.43 pm (none before those times; the next spin after each time wins it).
+   Mini First Aid Kit: half of what was left by 9.15 pm, the rest by 9.30 pm. Torchlight: all by 9.30 pm. Sling Bag: all by 9.50 pm.
+   A prize behind its timetable gets far more tickets than any other prize; one ahead of it gets very few. */
+export const PLAN_FROM = 1798722063675;
+const T = hm => Date.parse(`2026-12-31T${hm}:00+08:00`);
+export const PLAN = {
+  grand: { steps: [[T('21:00'), 1], [T('21:43'), 2]] },
+  mini: { line: [[PLAN_FROM, 0], [T('21:15'), 0.5], [T('21:30'), 1]] },
+  torch: { line: [[PLAN_FROM, 0], [T('21:30'), 1]] },
+  bag: { line: [[PLAN_FROM, 0], [T('21:50'), 1]] }
+};
+function planned(p, now, left0) {
+  if (p.steps) { let n = 0; for (const [t, k] of p.steps) if (now >= t) n = k; return Math.min(n, left0); }
+  const L = p.line; if (now >= L[L.length - 1][0]) return left0;
+  for (let i = 1; i < L.length; i++) if (now < L[i][0]) { const [t0, f0] = L[i - 1], [t1, f1] = L[i]; return left0 * (f0 + (f1 - f0) * (now - t0) / (t1 - t0)); }
+  return left0;
+}
+export function weights(left, start, now, day, since) {
+  const wt = weights0(left, start, now, day);
+  if (day !== 1 || !since || !now || now < PLAN_FROM) return wt;
+  for (const id in PLAN) {
+    const got = since[id] || 0, d = planned(PLAN[id], now, left[id] + got) - got;    // d: how many it is behind its timetable
+    wt[id] = PLAN[id].steps ? (d >= 1 ? 1e5 : 0) : d >= 1 ? 1000 : d > 0 ? 200 : 2;
+  }
+  return wt;
+}
+function weights0(left, start, now, day) {
   const wt = {}, pace = PACE[day];
   if (!start || !pace || !now) {
     for (const id of IDS) wt[id] = id === 'notebook' ? (start ? noteWeight(left, start) : w(id)) : w(id);
@@ -99,10 +126,18 @@ export function rnd(n) {
 
 /* Like drawing a ticket from a box holding 10 tickets for every prize left today (see PACED CHANCES and PACED BY THE CLOCK),
    so the prize with the most left is still the most likely, but Mini Notepads less so. */
-export function draw(left, win = 100, r = rnd, start = null, now = 0, day = 0) {
-  const W = weights(left, start, now, day), wt = id => Math.max(1, Math.round(W[id] * 10));
-  const n = IDS.reduce((t, id) => t + left[id] * wt(id), 0);
+export function draw(left, win = 100, r = rnd, start = null, now = 0, day = 0, since = null) {
+  const W = weights(left, start, now, day, since), wt = id => W[id] === 0 ? 0 : Math.max(1, Math.round(W[id] * 10));
+  let n = IDS.reduce((t, id) => t + left[id] * wt(id), 0);
+  if (!n && IDS.some(id => left[id] > 0)) { const W2 = id => W[id] === 0 ? 1 : wt(id); return draw2(left, win, r, W2); }   // only held-back prizes are left: let them be won
   if (!n) return null;                       // nothing left today
+  if (win < 100 && r(100) >= win) return 'none';
+  let k = r(n);
+  for (const id of IDS) { if (k < left[id] * wt(id)) return id; k -= left[id] * wt(id); }
+}
+
+function draw2(left, win, r, wt) {
+  const n = IDS.reduce((t, id) => t + left[id] * wt(id), 0);
   if (win < 100 && r(100) >= win) return 'none';
   let k = r(n);
   for (const id of IDS) { if (k < left[id] * wt(id)) return id; k -= left[id] * wt(id); }
