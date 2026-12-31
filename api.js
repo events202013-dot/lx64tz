@@ -11,7 +11,7 @@ function local(path, b) {
   let out;
   if (path === 'state') out = state();
   if (path === 'find') out = { hit: db.spins.find(x => x.id === b.id) || null };
-  if (path === 'spin') { const st = state(), prize = draw(st.left, st.win, undefined, startToday(db.s, given(), st.day)), at = Date.now(); if (prize) db.spins.push({ id: b.id, at, day: st.day, prize, wheel: b.wheel, cancelled: 0 }); out = { prize, at, state: state() }; }
+  if (path === 'spin') { const st = state(), prize = draw(st.left, st.win, undefined, startToday(db.s, given(), st.day), Date.now(), st.day), at = Date.now(); if (prize) db.spins.push({ id: b.id, at, day: st.day, prize, wheel: b.wheel, cancelled: 0 }); out = { prize, at, state: state() }; }
   if (path === 'cancel') db.spins.forEach(x => { if (x.id === b.id) x.cancelled = b.on ? Date.now() : 0; });
   if (path === 'clear-tests') db.spins = db.spins.filter(x => x.day);
   if (path === 'save') { const s = cleanSettings(b); if (!s) throw Object.assign(new Error('numbers'), { status: 400 }); db.s = s; }
