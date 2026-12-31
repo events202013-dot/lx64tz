@@ -11,9 +11,22 @@ export const PRIZES = [
   { id: 'pencil', total: 164, day1: 109 },
   { id: 'notebook', total: 1880, day1: 1253 }   // Mini Notepad
 ];
-/* How strongly each prize is weighted. Mini Notepads count 6 tickets for every 10 of the others,
-   so every other prize comes up more often. */
+/* How strongly each prize is weighted when the pace below is not used (old fixed setting). */
 export const WEIGHT = { notebook: 6 };
+
+/* PACED CHANCES (31 Dec 2026, v1.9.5). The other prizes are favoured: a Mini Notepad counts LOW tickets for every
+   10 of the others. But if today's other prizes are being used up more than MARGIN (15 percentage points) faster
+   than today's Mini Notepads, the Mini Notepad tickets go up step by step (up to 40), so some of the other prizes
+   are kept for later players. Once the pace is back within MARGIN, the other prizes are favoured again. */
+export const LOW = 2, MARGIN = 0.15, MOST = 40;
+export function noteWeight(left, start) {
+  const others = IDS.filter(id => id !== 'notebook');
+  const O0 = others.reduce((t, id) => t + start[id], 0), O = others.reduce((t, id) => t + left[id], 0);
+  const N0 = start.notebook, N = left.notebook;
+  if (!O0 || !N0) return LOW;
+  const ahead = (1 - O / O0) - (1 - N / N0);
+  return ahead <= MARGIN ? LOW : Math.min(MOST, LOW + (ahead - MARGIN) * 100);
+}
 const w = id => WEIGHT[id] ?? 10;
 export const IDS = PRIZES.map(p => p.id);
 
@@ -36,6 +49,11 @@ export function leftToday(s, given, day) {
   return out;
 }
 
+/* What today started with: the same as leftToday, but not counting today's own prizes. */
+export function startToday(s, given, day) {
+  return leftToday(s, given.map((g, d) => d === day ? {} : g), day);
+}
+
 /* A fair whole number from 0 to n-1 */
 export function rnd(n) {
   const top = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1);
@@ -43,14 +61,15 @@ export function rnd(n) {
   return a[0] % n;
 }
 
-/* Like drawing a ticket from a box holding 10 tickets for every prize left today (6 for a Mini Notepad),
+/* Like drawing a ticket from a box holding 10 tickets for every prize left today (Mini Notepads: see PACED CHANCES),
    so the prize with the most left is still the most likely, but Mini Notepads less so. */
-export function draw(left, win = 100, r = rnd) {
-  const n = IDS.reduce((t, id) => t + left[id] * w(id), 0);
+export function draw(left, win = 100, r = rnd, start = null) {
+  const wn = Math.round((start ? noteWeight(left, start) : w('notebook')) * 10), wt = id => id === 'notebook' ? wn : w(id) * 10;
+  const n = IDS.reduce((t, id) => t + left[id] * wt(id), 0);
   if (!n) return null;                       // nothing left today
   if (win < 100 && r(100) >= win) return 'none';
   let k = r(n);
-  for (const id of IDS) { if (k < left[id] * w(id)) return id; k -= left[id] * w(id); }
+  for (const id of IDS) { if (k < left[id] * wt(id)) return id; k -= left[id] * wt(id); }
 }
 
 /* Checks numbers typed on the staff page. Returns clean settings, or null. */
